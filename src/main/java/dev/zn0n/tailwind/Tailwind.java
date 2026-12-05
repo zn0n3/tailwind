@@ -21,7 +21,7 @@ public class Tailwind implements ClientModInitializer {
 	public void onInitializeClient() {
 		WorldRenderEvents.AFTER_ENTITIES.register(TailwindSnow::render);
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> TailwindSnow.reset());
-		ClientTickEvents.END_CLIENT_TICK.register(TailwindSnow::tick);
+		ClientTickEvents.END_WORLD_TICK.register(TailwindSnow::tick);
 	}
 
 	public static Identifier identify(String path) {

@@ -52,10 +52,9 @@ public class TailwindSnow {
         spawnRemainder = 0.0f;
     }
 
-    public static void tick(MinecraftClient client) {
+    public static void tick(ClientWorld world) {
         if (Tailwind.CONFIG.snow.useWatheSnow()) return;
-        ClientWorld world = client.world;
-        ClientPlayerEntity player = client.player;
+        ClientPlayerEntity player = MinecraftClient.getInstance().player;
 
         if (player == null || player.getWorld() != world || Tailwind.CONFIG.snow.noSnow() || WatheClient.gameComponent == null || !WatheClient.isTrainMoving() || !WatheClient.getTrainComponent().isSnowing()) {
             reset();
@@ -149,7 +148,7 @@ public class TailwindSnow {
         double crossSpan = baseSpan + 2.0 * sidePadding;
         double repeatsAcross = 2.0 * crossSpan / Math.max(1.0, baseSpan);
 
-        double vOrigin = phase.v() - tick * RIBBON_FALL_SPEED * phase.speedScale() * repeatsAcross / crossSpan;
+        double vOrigin = side == 0 ? phase.v() : phase.v() - tick * RIBBON_FALL_SPEED * phase.speedScale() * repeatsAcross / crossSpan;
         vOrigin -= Math.floor(vOrigin);
 
         float topV = (float) vOrigin;
