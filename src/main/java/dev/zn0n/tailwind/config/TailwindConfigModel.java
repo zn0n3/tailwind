@@ -39,5 +39,8 @@ public class TailwindConfigModel {
         @RangeConstraint(min = 8, max = 128) public int ribbonRange = 40;
         @RangeConstraint(min = 1, max = 60) public int transitionTicks = 10;
         @RangeConstraint(min = 0, max = 8) public float hullPadding = 0.25f;
+        @SectionHeader("snow.ribbons.debug")
+        public boolean emissiveSnowRibbons = false;
+        public boolean showSnowRibbonDebugTexture = false;
     }
 }

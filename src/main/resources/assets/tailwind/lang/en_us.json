@@ -3,6 +3,7 @@
     "text.config.tailwind.category.snow": "Snow",
     "text.config.tailwind.section.snow.particles": "Particles",
     "text.config.tailwind.section.snow.ribbons": "Ribbons",
+    "text.config.tailwind.section.snow.ribbons.debug": "Debug",
     "text.config.tailwind.category.scenery": "Scenery",
     "text.config.tailwind.option.scenery.limitTerrainGraphUpdates": "Limit terrain graph updates",
     "text.config.tailwind.option.scenery.limitTerrainGraphUpdates.tooltip": "Reduces how often the renderer updates its terrain visibility graph.",
@@ -32,5 +33,9 @@
     "text.config.tailwind.option.snow.ribbonRange.tooltip": "How far ribbons extend ahead of and behind the camera along the train.",
     "text.config.tailwind.option.snow.transitionTicks": "Indoor/outdoor transition (ticks)",
     "text.config.tailwind.option.snow.hullPadding": "Hull clearance (blocks)",
-    "text.config.tailwind.option.snow.hullPadding.tooltip": "Adds space between the train's outer bounds and the ribbons."
+    "text.config.tailwind.option.snow.hullPadding.tooltip": "Adds space between the train's outer bounds and the ribbons.",
+    "text.config.tailwind.option.snow.emissiveSnowRibbons": "Emissive Snow Ribbons",
+    "text.config.tailwind.option.snow.emissiveSnowRibbons.tooltip": "Makes the snow ribbon texture emissive to be more visible for debugging.",
+    "text.config.tailwind.option.snow.showSnowRibbonDebugTexture": "Snow Ribbon Debug Texture",
+    "text.config.tailwind.option.snow.showSnowRibbonDebugTexture.tooltip": "Replaces the snow pattern with a debug texture."
 }

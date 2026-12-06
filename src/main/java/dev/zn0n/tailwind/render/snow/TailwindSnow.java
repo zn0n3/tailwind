@@ -20,6 +20,7 @@ import net.minecraft.world.LightType;
 
 public class TailwindSnow {
     private static final RenderLayer LAYER = RenderLayer.getEntityTranslucent(Tailwind.tex("environment", "train_snow"));
+    private static final RenderLayer DEBUG_LAYER = RenderLayer.getEntityTranslucent(Tailwind.tex("environment", "debug_train_snow"));
     private static final int MAX_LAYERS = 12;
     private static final int SEGMENT_LENGTH = 4;
     private static final double TILE_SIZE = 16.0;
@@ -119,7 +120,7 @@ public class TailwindSnow {
         float delta = context.tickCounter().getTickDelta(false);
         double tick = context.world().getTime() + (double) delta;
         float inside = 1.0f - MathHelper.lerp(delta, previousOutdoorBlend, outdoorBlend);
-        VertexConsumer vertices = consumers.getBuffer(LAYER);
+        VertexConsumer vertices = Tailwind.CONFIG.snow.showSnowRibbonDebugTexture() ? consumers.getBuffer(DEBUG_LAYER) : consumers.getBuffer(LAYER);
         MatrixStack.Entry pose = matrices.peek();
 
         drawStack(vertices, pose, camera, hull, minX, maxX, tick, Tailwind.CONFIG.snow.outsideLayers(), Tailwind.CONFIG.snow.outsideDistance(), Tailwind.CONFIG.snow.outsideSpacing(), Tailwind.CONFIG.snow.ribbonOpacity(), MAX_LAYERS, 4);
@@ -190,7 +191,7 @@ public class TailwindSnow {
                 .color(255, 255, 255, alpha)
                 .texture(u, v)
                 .overlay(OverlayTexture.DEFAULT_UV)
-                .light(LightmapTextureManager.pack(activeWorld.getLightLevel(LightType.BLOCK, pos), Math.max(10, activeWorld.getLightLevel(LightType.SKY, pos))))
+                .light(Tailwind.CONFIG.snow.emissiveSnowRibbons() ? LightmapTextureManager.MAX_LIGHT_COORDINATE : LightmapTextureManager.pack(activeWorld.getLightLevel(LightType.BLOCK, pos), Math.max(10, activeWorld.getLightLevel(LightType.SKY, pos))))
                 .normal(pose, 0.0f, side == 0 ? 1.0f : 0.0f, side);
     }
 }
