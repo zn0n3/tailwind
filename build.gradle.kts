@@ -126,6 +126,7 @@ publishMods {
 	dryRun = env("GITHUB_ACTIONS") != "true"
 
 	modrinth {
+		version = "${prop("mod.version")}+mc${prop("env.minecraft")}"
 		projectId = prop("publish.modrinth")
 		accessToken = env("MODRINTH_TOKEN")
 		minecraftVersions.add("1.21.1")
