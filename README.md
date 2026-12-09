@@ -2,6 +2,10 @@
 
 Tailwind is an optimization mod for [Wathe](https://modrinth.com/project/XoU7Lf7D), to bring sodium 0.8 compatibility and many performance improvements.
 
+## Showcase:
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/zwvS_SoCkqg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+
 ## Optimizations:
 
 - Make sodium not rebuild the chunk cache every frame while on the train.
