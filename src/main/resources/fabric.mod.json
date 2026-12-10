@@ -4,7 +4,7 @@
 	"version": "${version}",
 	"name": "Tailwind",
 	"description": "Tailwind makes your Wathe modpack FLIPPIN' FAST! Expect greatness, at the cost of...not much!",
-	"authors": [ "zn0n_", "rezelyn", "Legomountain14" ],
+	"authors": [ "zn0n_", "Rezelyn", "Legomountain14" ],
 	"license": "CC-BY-NC-SA 4.0",
 	"icon": "assets/tailwind/icon.png",
 	"environment": "client",
