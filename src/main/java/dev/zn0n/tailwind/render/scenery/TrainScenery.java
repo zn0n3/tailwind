@@ -14,9 +14,11 @@ import org.joml.Matrix4fc;
  */
 public class TrainScenery {
     private static final int TILE_LENGTH = 32 * 16;
-    private static final int LOOP_LENGTH = 3 * TILE_LENGTH;
-    private static final int TRACK_SPACING = 15 * 16;
     private static final float MODEL_MARGIN = 2.125f;
+
+	public static final int LOOP_LENGTH = 3 * TILE_LENGTH;
+	public static final int TRACK_SPACING = 15 * 16;
+	public static final int HEIGHT = 116;
 
     private final FrustumIntersection frustum = new FrustumIntersection();
     private final Matrix4f clip = new Matrix4f();
@@ -48,9 +50,17 @@ public class TrainScenery {
     public float dy() { return dy; }
     public float dz() { return dz; }
 
-    public void locate(int x, int y, int z) {
+    public int side(int z) {
         int relativeSection = (z >> 4) - cameraSectionZ;
-        int side = relativeSection <= -8 ? -1 : relativeSection >= 8 ? 1 : 0;
+        return relativeSection <= -8 ? -1 : relativeSection >= 8 ? 1 : 0;
+    }
+
+    public double sourceX(double x, int side) {
+        return x - scroll + LOOP_LENGTH / 2.0 - side * TILE_LENGTH;
+    }
+
+    public void locate(int x, int y, int z) {
+        int side = side(z);
 
         if (side == 0 && y >= 64) {
             dx = dy = dz = 0;
@@ -59,7 +69,7 @@ public class TrainScenery {
 
         float relativeX = (float) (x - cameraX);
         dx = (relativeX + side * TILE_LENGTH + scroll) % LOOP_LENGTH - LOOP_LENGTH / 2f - relativeX;
-        dy = 116;
+        dy = HEIGHT;
         dz = -side * TRACK_SPACING;
     }
 

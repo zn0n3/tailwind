@@ -37,7 +37,6 @@ public class ChunkRendererMixin {
     @Unique private static final TrainScenery tailwind$scenery = new TrainScenery();
     @Unique private static final ByteBuffer tailwind$offsets = BufferUtils.createByteBuffer(RenderRegion.REGION_SIZE * 16);
     @Unique private static boolean tailwind$shadowPass;
-    @Unique private static boolean tailwind$visible;
 
     @Unique private MultiDrawBatch tailwind$movingBatch;
     @Unique private GlMutableBuffer tailwind$uniform;
@@ -52,7 +51,6 @@ public class ChunkRendererMixin {
         int z = region.getOriginZ() + 16 * LocalSectionIndex.unpackZ(index);
 
         tailwind$scenery.locate(x, y, z);
-        tailwind$visible = tailwind$scenery.visible(x, y, z, tailwind$shadowPass);
 
         int base = index * 16;
 
@@ -64,8 +62,9 @@ public class ChunkRendererMixin {
     }
 
     @ModifyExpressionValue(method = "fillCommandBuffer", at = @At(value = "INVOKE", target = "Lnet/caffeinemc/mods/sodium/client/render/chunk/data/SectionRenderDataUnsafe;getSliceMask(J)I"))
-    private static int tailwind$cullSection(int mask) {
-        return tailwind$scenery.moving() && !tailwind$visible ? 0 : mask;
+    private static int tailwind$cullSection(int mask, @Local(name = "chunkX") int x, @Local(name = "chunkY") int y, @Local(name = "chunkZ") int z) {
+        if (mask == 0 || !tailwind$scenery.moving()) return mask;
+        return tailwind$scenery.visible(x << 4, y << 4, z << 4, tailwind$shadowPass) ? mask : 0;
     }
 
     @WrapOperation(method = "fillCommandBuffer", at = @At(value = "INVOKE", target = "Lnet/caffeinemc/mods/sodium/client/render/chunk/DefaultChunkRenderer;getVisibleFaces(IIIIII)I"))
